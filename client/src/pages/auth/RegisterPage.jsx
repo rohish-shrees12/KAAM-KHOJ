@@ -76,11 +76,11 @@ export default function RegisterPage() {
     setCategory(''); 
   };
 
-const handleSubmit = (e) => {
+const handleSubmit = async (e) => {
   e.preventDefault();
 
   if (!role) {
-    alert('Please select an account type first.');
+    setStatus({ type: 'error', message: 'Please select an account type first.' });
     return;
   }
 
@@ -93,17 +93,33 @@ const handleSubmit = (e) => {
     ...(role === 'provider' && { serviceGroup, category }),
   };
 
-  console.log('Form submitted', payload);
+  try {
+    const response = await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
 
-  saveUser({
-    fullName,
-    email,
-    phone,
-    role,
-    ...(role === 'provider' && { serviceGroup, category }),
-  });
+    const data = await response.json();
 
-  navigate(role === 'provider' ? '/provider-dashboard' : '/customer-dashboard');
+    if (!response.ok) {
+      setStatus({ type: 'error', message: data.message || 'Registration failed.' });
+      return;
+    }
+
+    saveUser({
+      id: data.userId,
+      fullName,
+      email,
+      phone,
+      role,
+      ...(role === 'provider' && { serviceGroup, category }),
+    });
+
+    navigate(role === 'provider' ? '/provider-dashboard' : '/customer-dashboard');
+  } catch {
+    setStatus({ type: 'error', message: 'Could not connect to server.' });
+  }
 };
 
   return (

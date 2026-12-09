@@ -4,6 +4,7 @@ import RegisterPage from './pages/auth/RegisterPage';
 import RequireRole from './components/RequireRole';
 import CustomerDashboard from './pages/customer/CustomerDashboard';
 import ProviderDashboard from './pages/provider/ProviderDashboard';
+import LoginPage from './pages/auth/LoginPage';
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
             </RequireRole>
           }
         />
+        <Route path="/login" element={<LoginPage />} />
       </Routes>
     </>
   );
