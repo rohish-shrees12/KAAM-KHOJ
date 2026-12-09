@@ -52,6 +52,7 @@ function Field({ id, label, hint, children }) {
 }
 
 export default function RegisterPage() {
+  const navigate = useNavigate();
   const [role, setRole] = useState('');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
